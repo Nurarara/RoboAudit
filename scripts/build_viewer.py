@@ -46,15 +46,64 @@ def main():
             clip(path, a, b, out)
             entry["clip"] = f"clips/{out.name}"
         detail[r["key"]] = entry
-    payload = {"summary": audit["summary"], "queue": [{k: r[k] for k in ("rank", "key", "dataset", "task", "seconds",
+    write_payload(audit, card, evaluation, detail)
+    size = sum(p.stat().st_size for p in CLIPS.glob("*.mp4"))
+    print(f"{len(detail)} episodes, {len(list(CLIPS.glob('*.mp4')))} clips, {size / 1e6:.1f} MB")
+
+
+def write_payload(audit, card, evaluation, detail):
+    """Attach audit evidence for every row and extract a compact contact sheet."""
+    from PIL import Image
+    import av
+
+    rows = audit["episodes"]
+    entries = [(key, entry) for key, entry in detail.items() if entry.get("clip")]
+    issues = {row["key"]: row["issues"] for row in rows}
+    comparisons = []
+    if entries:
+        sheet = Image.new("RGB", (160, 90 * len(entries)))
+        for index, (key, entry) in enumerate(entries):
+            with av.open(str(WEB / entry["clip"])) as container:
+                poster_time = min(1.0 + (index % 4) * 1.5, entry["seconds"] / 2)
+                freeze = next((i for i in issues[key] if i["code"] == "frozen_video"), None)
+                sample_ids = []
+                if freeze:
+                    fps = float(container.streams.video[0].average_rate)
+                    start = freeze["start_s"]
+                    end = start + freeze["frames"] / fps
+                    inside = [i for i, t in enumerate(entry["t"]) if start <= t < end]
+                    if len(inside) >= 2:
+                        sample_ids = [inside[0], inside[-1]]
+                entry.pop("comparison", None)
+                poster = None
+                pair = []
+                for frame in container.decode(video=0):
+                    if frame.time >= poster_time and poster is None:
+                        poster = frame.to_image()
+                    if sample_ids and frame.time >= entry["t"][sample_ids[0]] - 1e-6:
+                        pair.append((sample_ids.pop(0), frame.to_image()))
+                    if poster is not None and not sample_ids:
+                        break
+                if len(pair) == 2:
+                    entry["comparison"] = {"row": len(comparisons), "indices": [i for i, _ in pair]}
+                    comparisons.append([image for _, image in pair])
+                image = (poster or frame.to_image()).resize((160, 90), Image.Resampling.LANCZOS)
+                sheet.paste(image, (0, index * 90))
+                entry["thumbnail"] = index
+        sheet.save(WEB / "previews.webp", quality=88)
+    if comparisons:
+        pairs = Image.new("RGB", (640, 180 * len(comparisons)))
+        for y, images in enumerate(comparisons):
+            for x, image in enumerate(images):
+                pairs.paste(image.resize((320, 180)), (320 * x, 180 * y))
+        pairs.save(WEB / "comparisons.webp", quality=94)
+    payload = {"summary": audit["summary"], "queue": [{k: r[k] for k in ("rank", "key", "dataset", "task", "seconds", "frames", "evidence",
                                                                      "score", "codes", "issues")} for r in rows],
                "detail": detail, "report": card, "evaluation": {k: evaluation[k] for k in
                                                                ("pooled", "pooled_families", "pooled_clean_flagged",
                                                                 "auc_mean", "protocol")}}
     (WEB / "data.js").write_text("window.ROBOAUDIT = " + json.dumps(payload, separators=(",", ":")) + ";\n",
                                  encoding="utf-8")
-    size = sum(p.stat().st_size for p in CLIPS.glob("*.mp4"))
-    print(f"{len(detail)} episodes, {len(list(CLIPS.glob('*.mp4')))} clips, {size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

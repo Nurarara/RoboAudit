@@ -1,12 +1,22 @@
 # RoboAudit
 
-**Find the broken robot demonstrations before you train on them.**
+**Find broken robot demonstrations before they reach training.**
 
-Teams collecting teleoperated demonstrations record thousands of episodes. A few are quietly broken: the camera froze, video and joints drifted apart, frames were dropped, a joint reading glitched, the gripper never moved, or the task text does not match what happened. Nobody can watch every episode, so these slip into training.
+[Open the interactive viewer](https://roboaudit.nurarara.chatgpt.site/) · [Watch the 24-second demo](https://roboaudit.nurarara.chatgpt.site/demo.mp4) · [MP4 on GitHub](web/demo.mp4) · [Evaluation](EVALUATION.md)
 
-RoboAudit reads a [LeRobot](https://github.com/huggingface/lerobot) dataset (format v3) and ranks every episode by how likely it is to need a human look. It uses no labels and trains no model. It only checks whether the parts of a recording agree with each other and with the rest of the dataset.
+[![RoboAudit showing Unitree episode 32 with a camera freeze highlighted alongside synchronized joint traces](docs/review.jpg)](https://roboaudit.nurarara.chatgpt.site/demo.mp4)
 
-**Live demo:** https://nurarara.github.io/RoboAudit/ (review queue with video clips, joint traces, dataset report cards and the evaluation).
+**Try episode 0032.** Press play and watch the orange interval. The camera image stops changing for 0.90 seconds while the robot keeps moving. Choose **Compare frames** to see two images 0.84 seconds apart. Over that interval, the position of `motor_12` changed by 54.6% of its recorded range in the episode.
+
+RoboAudit ranks [LeRobot v3](https://github.com/huggingface/lerobot) demonstrations for human review by checking whether video, timestamps, joint readings and task descriptions agree. It needs no labelled faults or model training. The instruction check uses a pretrained CLIP model.
+
+## Review a recording
+
+- Search all **240 episodes** by task, robot or ID. Select **Flagged** to inspect the five candidates. The static demo includes joint traces for the top 24 and playable previews for 23. Episode 0037 has no frames at its recorded video span.
+- Press **Space** to play or pause, **← / →** to step through frames, **L** to loop and **J / K** to switch episodes. Press **?** for shortcuts.
+- Confirm or dismiss a flag, copy an episode link, or export your decisions to CSV. Decisions stay in your browser. A shared link opens the same episode without sharing your verdict.
+
+To run the prebuilt viewer locally, clone this repository and run `python -m http.server 8000 --directory web` from its root. Open [localhost:8000](http://localhost:8000). No dataset download is needed.
 
 ## What it found in real public data
 
@@ -19,9 +29,9 @@ Run on 240 episodes (58,429 frames) from four public LeRobot datasets:
 | `lerobot/aloha_static_cups_open` | ALOHA bimanual | 50 | 0 |
 | `lerobot/unitreeh1_fold_clothes` | Unitree H1 humanoid | 38 | 4 |
 
-- **`unitreeh1_fold_clothes` episode 37 has no video.** Its metadata points the camera to 370–380 s of `file-000.mp4`, but that file is only 370 s long. The frames are in the next file. Anyone loading it gets either an error or the wrong clip.
+- **`unitreeh1_fold_clothes` episode 37 points outside its video file.** Its metadata points the camera to 370–380 s of `file-000.mp4`, but that file is only 370 s long. The frames are in the next file. A reader following the recorded span can miss the clip.
 - **Episodes 2, 31 and 32 of the same dataset have frozen camera segments** (0.5–0.9 s) while the joints keep moving. Episode 32 was checked by eye: the frames from 1.58 s to 2.56 s are identical.
-- **xArm episode 79:** video and joint motion are 0.3 s out of step compared with the rest of that dataset. Not yet checked by eye.
+- **xArm episode 79:** video and joint motion are 0.3 s out of step compared with the rest of that dataset. This is a timing candidate requiring validation.
 
 It also reports dataset-wide quirks that are not per-episode faults but matter for training:
 
@@ -39,7 +49,7 @@ Real faults are rare, so we also plant faults and check whether they rise to the
 | 15% | 68 / 85 | 12.5 |
 | 25% | 76 / 85 | 20.7 |
 
-Mean AUC 0.92. Untouched held-out episodes that were flagged: 9 of 490, and every one is a real fault in the source data (Unitree episodes 2 and 37), so no false alarms on genuinely clean episodes.
+Mean AUC was 0.92. All nine flags among 490 unmodified trial entries came from Unitree episodes 2 and 37. The trials reuse episodes, and the spike threshold was adjusted using this corpus. These results measure recovery of planted faults and do not establish a false-positive rate on new datasets.
 
 Weak spots, by fault type: one-sample joint spikes 5/12 (small spikes on slow humanoid joints sit inside normal noise) and swapped task text 5/10 (fails when scenes look alike). Full details, including every earlier version of the evaluation, are in [EVALUATION.md](EVALUATION.md).
 
@@ -57,7 +67,7 @@ Weak spots, by fault type: one-sample joint spikes 5/12 (small spikes on slow hu
 | Near duplicates | Episodes with almost identical trajectories |
 | Instruction match | CLIP similarity of keyframes to the task text, compared within episodes of the same task |
 
-Every threshold is relative to the dataset itself, so the same settings work for a 10 fps arm and a 50 fps humanoid. Thresholds live in `roboaudit/checks.py`.
+The checks combine fixed rules with dataset-specific baselines for signals such as joint noise and camera lag. Thresholds live in `roboaudit/checks.py`.
 
 ## Beyond the queue
 
@@ -65,7 +75,7 @@ Every threshold is relative to the dataset itself, so the same settings work for
 - **Dataset report cards** (`scripts/report_card.py`): a grade, issue counts and quirks per dataset, plus a coverage map of joint space showing regions that very few episodes reach ("record more here").
 - **MCP server** (`roboaudit/mcp_server.py`): lets an AI assistant ask for the top episodes, explain one episode or fetch a report card from a finished run.
 
-## Run it
+## Reproduce the audit
 
 ```bash
 pip install -r requirements.txt

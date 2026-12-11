@@ -39,7 +39,7 @@ AUC per trial 0.99, 0.86, 0.87, 0.96, 0.93 (mean 0.92).
 | Joint spike | 5 / 12 |
 | Instruction swap | 5 / 10 |
 
-Untouched held-out episodes flagged: 9 / 490. Each one is `unitreeh1_fold_clothes/0002` (real frozen video) or `/0037` (real missing video). Both are faulty in the source data, so there were no false alarms on genuinely clean episodes.
+Untouched held-out episodes flagged: 9 / 490. Each one is `unitreeh1_fold_clothes/0002` (real frozen video) or `/0037` (real missing video). These counts include repeated episodes across trials. The spike rule was tuned on this corpus, and untouched episodes were not independently labelled for all faults. A false-positive rate on unseen clean recordings remains unknown.
 
 ## History: the joint-spike check
 
