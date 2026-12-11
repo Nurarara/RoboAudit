@@ -1,0 +1,241 @@
+rank,key,dataset,episode,score,issues,task,seconds
+1,unitreeh1_fold_clothes/0031,unitreeh1_fold_clothes,31,3.99,frozen_video,Fold the sweatshirt.,10.0
+2,unitreeh1_fold_clothes/0032,unitreeh1_fold_clothes,32,3.99,frozen_video,Fold the sweatshirt.,10.0
+3,unitreeh1_fold_clothes/0002,unitreeh1_fold_clothes,2,3.99,frozen_video,Fold the sweatshirt.,10.0
+4,utokyo_xarm_pick_and_place/0079,utokyo_xarm_pick_and_place,79,3.99,camera_joint_desync,"Pick up a white plate, and then place it on the red plate.",6.5
+5,unitreeh1_fold_clothes/0037,unitreeh1_fold_clothes,37,3.6667,video_missing,Fold the sweatshirt.,10.0
+6,aloha_static_cups_open/0045,aloha_static_cups_open,45,0.9583,,Pick up the plastic cup and open its lid.,8.0
+7,unitreeh1_fold_clothes/0017,unitreeh1_fold_clothes,17,0.9423,,Fold the sweatshirt.,10.0
+8,aloha_static_cups_open/0023,aloha_static_cups_open,23,0.9085,,Pick up the plastic cup and open its lid.,8.0
+9,aloha_static_cups_open/0020,aloha_static_cups_open,20,0.8929,,Pick up the plastic cup and open its lid.,8.0
+10,utokyo_xarm_pick_and_place/0072,utokyo_xarm_pick_and_place,72,0.8768,,"Pick up a white plate, and then place it on the red plate.",9.8
+11,aloha_static_cups_open/0012,aloha_static_cups_open,12,0.8333,,Pick up the plastic cup and open its lid.,8.0
+12,aloha_static_cups_open/0016,aloha_static_cups_open,16,0.8333,,Pick up the plastic cup and open its lid.,8.0
+13,svla_so101_pickplace/0000,svla_so101_pickplace,0,0.7987,,pink lego brick into the transparent box,10.1
+14,utokyo_xarm_pick_and_place/0085,utokyo_xarm_pick_and_place,85,0.7757,,"Pick up a white plate, and then place it on the red plate.",9.5
+15,utokyo_xarm_pick_and_place/0086,utokyo_xarm_pick_and_place,86,0.7671,,"Pick up a white plate, and then place it on the red plate.",7.5
+16,svla_so101_pickplace/0024,svla_so101_pickplace,24,0.7175,,pink lego brick into the transparent box,7.43
+17,svla_so101_pickplace/0047,svla_so101_pickplace,47,0.7027,,pink lego brick into the transparent box,8.63
+18,aloha_static_cups_open/0022,aloha_static_cups_open,22,0.6915,,Pick up the plastic cup and open its lid.,8.0
+19,svla_so101_pickplace/0028,svla_so101_pickplace,28,0.6875,,pink lego brick into the transparent box,7.47
+20,utokyo_xarm_pick_and_place/0031,utokyo_xarm_pick_and_place,31,0.6745,,"Pick up a white plate, and then place it on the red plate.",9.2
+21,unitreeh1_fold_clothes/0023,unitreeh1_fold_clothes,23,0.6667,,Fold the sweatshirt.,10.0
+22,aloha_static_cups_open/0049,aloha_static_cups_open,49,0.6667,,Pick up the plastic cup and open its lid.,8.0
+23,unitreeh1_fold_clothes/0008,unitreeh1_fold_clothes,8,0.6667,,Fold the sweatshirt.,10.0
+24,unitreeh1_fold_clothes/0004,unitreeh1_fold_clothes,4,0.6667,,Fold the sweatshirt.,10.0
+25,utokyo_xarm_pick_and_place/0002,utokyo_xarm_pick_and_place,2,0.6667,,"Pick up a white plate, and then place it on the red plate.",9.0
+26,svla_so101_pickplace/0017,svla_so101_pickplace,17,0.6667,,pink lego brick into the transparent box,8.1
+27,utokyo_xarm_pick_and_place/0041,utokyo_xarm_pick_and_place,41,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+28,utokyo_xarm_pick_and_place/0035,utokyo_xarm_pick_and_place,35,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+29,utokyo_xarm_pick_and_place/0003,utokyo_xarm_pick_and_place,3,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.5
+30,aloha_static_cups_open/0011,aloha_static_cups_open,11,0.6667,,Pick up the plastic cup and open its lid.,8.0
+31,utokyo_xarm_pick_and_place/0009,utokyo_xarm_pick_and_place,9,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.8
+32,utokyo_xarm_pick_and_place/0020,utokyo_xarm_pick_and_place,20,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+33,aloha_static_cups_open/0008,aloha_static_cups_open,8,0.6667,,Pick up the plastic cup and open its lid.,8.0
+34,aloha_static_cups_open/0043,aloha_static_cups_open,43,0.6667,,Pick up the plastic cup and open its lid.,8.0
+35,utokyo_xarm_pick_and_place/0049,utokyo_xarm_pick_and_place,49,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.6
+36,aloha_static_cups_open/0026,aloha_static_cups_open,26,0.6667,,Pick up the plastic cup and open its lid.,8.0
+37,utokyo_xarm_pick_and_place/0074,utokyo_xarm_pick_and_place,74,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.9
+38,utokyo_xarm_pick_and_place/0083,utokyo_xarm_pick_and_place,83,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.6
+39,utokyo_xarm_pick_and_place/0093,utokyo_xarm_pick_and_place,93,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.4
+40,utokyo_xarm_pick_and_place/0047,utokyo_xarm_pick_and_place,47,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.5
+41,aloha_static_cups_open/0031,aloha_static_cups_open,31,0.6667,,Pick up the plastic cup and open its lid.,8.0
+42,svla_so101_pickplace/0045,svla_so101_pickplace,45,0.6667,,pink lego brick into the transparent box,8.33
+43,utokyo_xarm_pick_and_place/0064,utokyo_xarm_pick_and_place,64,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+44,utokyo_xarm_pick_and_place/0082,utokyo_xarm_pick_and_place,82,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.1
+45,aloha_static_cups_open/0024,aloha_static_cups_open,24,0.6667,,Pick up the plastic cup and open its lid.,8.0
+46,unitreeh1_fold_clothes/0020,unitreeh1_fold_clothes,20,0.6667,,Fold the sweatshirt.,10.0
+47,utokyo_xarm_pick_and_place/0029,utokyo_xarm_pick_and_place,29,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.5
+48,unitreeh1_fold_clothes/0036,unitreeh1_fold_clothes,36,0.6667,,Fold the sweatshirt.,10.0
+49,utokyo_xarm_pick_and_place/0081,utokyo_xarm_pick_and_place,81,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0
+50,aloha_static_cups_open/0009,aloha_static_cups_open,9,0.6667,,Pick up the plastic cup and open its lid.,8.0
+51,unitreeh1_fold_clothes/0033,unitreeh1_fold_clothes,33,0.6667,,Fold the sweatshirt.,10.0
+52,utokyo_xarm_pick_and_place/0005,utokyo_xarm_pick_and_place,5,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+53,svla_so101_pickplace/0031,svla_so101_pickplace,31,0.6667,,pink lego brick into the transparent box,9.07
+54,utokyo_xarm_pick_and_place/0016,utokyo_xarm_pick_and_place,16,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.1
+55,unitreeh1_fold_clothes/0000,unitreeh1_fold_clothes,0,0.6667,,Fold the sweatshirt.,10.0
+56,aloha_static_cups_open/0017,aloha_static_cups_open,17,0.6667,,Pick up the plastic cup and open its lid.,8.0
+57,aloha_static_cups_open/0042,aloha_static_cups_open,42,0.6667,,Pick up the plastic cup and open its lid.,8.0
+58,aloha_static_cups_open/0034,aloha_static_cups_open,34,0.6667,,Pick up the plastic cup and open its lid.,8.0
+59,unitreeh1_fold_clothes/0019,unitreeh1_fold_clothes,19,0.6667,,Fold the sweatshirt.,10.0
+60,utokyo_xarm_pick_and_place/0099,utokyo_xarm_pick_and_place,99,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.3
+61,aloha_static_cups_open/0048,aloha_static_cups_open,48,0.6667,,Pick up the plastic cup and open its lid.,8.0
+62,utokyo_xarm_pick_and_place/0065,utokyo_xarm_pick_and_place,65,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.7
+63,utokyo_xarm_pick_and_place/0088,utokyo_xarm_pick_and_place,88,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.2
+64,svla_so101_pickplace/0036,svla_so101_pickplace,36,0.6667,,pink lego brick into the transparent box,8.47
+65,utokyo_xarm_pick_and_place/0010,utokyo_xarm_pick_and_place,10,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+66,svla_so101_pickplace/0037,svla_so101_pickplace,37,0.6667,,pink lego brick into the transparent box,7.57
+67,unitreeh1_fold_clothes/0011,unitreeh1_fold_clothes,11,0.6667,,Fold the sweatshirt.,10.0
+68,unitreeh1_fold_clothes/0024,unitreeh1_fold_clothes,24,0.6667,,Fold the sweatshirt.,10.0
+69,utokyo_xarm_pick_and_place/0039,utokyo_xarm_pick_and_place,39,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.2
+70,utokyo_xarm_pick_and_place/0036,utokyo_xarm_pick_and_place,36,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.2
+71,svla_so101_pickplace/0014,svla_so101_pickplace,14,0.6667,,pink lego brick into the transparent box,7.43
+72,svla_so101_pickplace/0044,svla_so101_pickplace,44,0.6667,,pink lego brick into the transparent box,8.7
+73,unitreeh1_fold_clothes/0003,unitreeh1_fold_clothes,3,0.6667,,Fold the sweatshirt.,10.0
+74,aloha_static_cups_open/0014,aloha_static_cups_open,14,0.6667,,Pick up the plastic cup and open its lid.,8.0
+75,aloha_static_cups_open/0029,aloha_static_cups_open,29,0.6667,,Pick up the plastic cup and open its lid.,8.0
+76,aloha_static_cups_open/0047,aloha_static_cups_open,47,0.6667,,Pick up the plastic cup and open its lid.,8.0
+77,aloha_static_cups_open/0015,aloha_static_cups_open,15,0.6667,,Pick up the plastic cup and open its lid.,8.0
+78,utokyo_xarm_pick_and_place/0057,utokyo_xarm_pick_and_place,57,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0
+79,utokyo_xarm_pick_and_place/0054,utokyo_xarm_pick_and_place,54,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.6
+80,utokyo_xarm_pick_and_place/0022,utokyo_xarm_pick_and_place,22,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.6
+81,svla_so101_pickplace/0019,svla_so101_pickplace,19,0.6667,,pink lego brick into the transparent box,7.0
+82,utokyo_xarm_pick_and_place/0063,utokyo_xarm_pick_and_place,63,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.5
+83,aloha_static_cups_open/0006,aloha_static_cups_open,6,0.6667,,Pick up the plastic cup and open its lid.,8.0
+84,aloha_static_cups_open/0032,aloha_static_cups_open,32,0.6667,,Pick up the plastic cup and open its lid.,8.0
+85,svla_so101_pickplace/0009,svla_so101_pickplace,9,0.6667,,pink lego brick into the transparent box,6.8
+86,utokyo_xarm_pick_and_place/0000,utokyo_xarm_pick_and_place,0,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.5
+87,unitreeh1_fold_clothes/0001,unitreeh1_fold_clothes,1,0.6667,,Fold the sweatshirt.,10.0
+88,utokyo_xarm_pick_and_place/0043,utokyo_xarm_pick_and_place,43,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.6
+89,svla_so101_pickplace/0026,svla_so101_pickplace,26,0.6667,,pink lego brick into the transparent box,6.63
+90,svla_so101_pickplace/0043,svla_so101_pickplace,43,0.6667,,pink lego brick into the transparent box,9.37
+91,utokyo_xarm_pick_and_place/0075,utokyo_xarm_pick_and_place,75,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.2
+92,aloha_static_cups_open/0003,aloha_static_cups_open,3,0.6667,,Pick up the plastic cup and open its lid.,8.0
+93,unitreeh1_fold_clothes/0007,unitreeh1_fold_clothes,7,0.6667,,Fold the sweatshirt.,10.0
+94,utokyo_xarm_pick_and_place/0052,utokyo_xarm_pick_and_place,52,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.6
+95,unitreeh1_fold_clothes/0028,unitreeh1_fold_clothes,28,0.6667,,Fold the sweatshirt.,10.0
+96,aloha_static_cups_open/0030,aloha_static_cups_open,30,0.6667,,Pick up the plastic cup and open its lid.,8.0
+97,aloha_static_cups_open/0000,aloha_static_cups_open,0,0.6667,,Pick up the plastic cup and open its lid.,8.0
+98,utokyo_xarm_pick_and_place/0066,utokyo_xarm_pick_and_place,66,0.6667,,"Pick up a white plate, and then place it on the red plate.",9.1
+99,aloha_static_cups_open/0040,aloha_static_cups_open,40,0.6667,,Pick up the plastic cup and open its lid.,8.0
+100,utokyo_xarm_pick_and_place/0048,utokyo_xarm_pick_and_place,48,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+101,svla_so101_pickplace/0030,svla_so101_pickplace,30,0.6667,,pink lego brick into the transparent box,9.6
+102,svla_so101_pickplace/0029,svla_so101_pickplace,29,0.6667,,pink lego brick into the transparent box,7.43
+103,utokyo_xarm_pick_and_place/0019,utokyo_xarm_pick_and_place,19,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.2
+104,unitreeh1_fold_clothes/0021,unitreeh1_fold_clothes,21,0.6667,,Fold the sweatshirt.,10.0
+105,aloha_static_cups_open/0027,aloha_static_cups_open,27,0.6667,,Pick up the plastic cup and open its lid.,8.0
+106,utokyo_xarm_pick_and_place/0046,utokyo_xarm_pick_and_place,46,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.1
+107,utokyo_xarm_pick_and_place/0096,utokyo_xarm_pick_and_place,96,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.8
+108,utokyo_xarm_pick_and_place/0044,utokyo_xarm_pick_and_place,44,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+109,unitreeh1_fold_clothes/0016,unitreeh1_fold_clothes,16,0.6667,,Fold the sweatshirt.,10.0
+110,svla_so101_pickplace/0040,svla_so101_pickplace,40,0.6667,,pink lego brick into the transparent box,9.77
+111,utokyo_xarm_pick_and_place/0094,utokyo_xarm_pick_and_place,94,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.9
+112,unitreeh1_fold_clothes/0026,unitreeh1_fold_clothes,26,0.6667,,Fold the sweatshirt.,10.0
+113,utokyo_xarm_pick_and_place/0021,utokyo_xarm_pick_and_place,21,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.3
+114,unitreeh1_fold_clothes/0009,unitreeh1_fold_clothes,9,0.6667,,Fold the sweatshirt.,10.0
+115,utokyo_xarm_pick_and_place/0050,utokyo_xarm_pick_and_place,50,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.4
+116,utokyo_xarm_pick_and_place/0101,utokyo_xarm_pick_and_place,101,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+117,utokyo_xarm_pick_and_place/0017,utokyo_xarm_pick_and_place,17,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.2
+118,utokyo_xarm_pick_and_place/0090,utokyo_xarm_pick_and_place,90,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.0
+119,svla_so101_pickplace/0012,svla_so101_pickplace,12,0.6667,,pink lego brick into the transparent box,7.0
+120,utokyo_xarm_pick_and_place/0059,utokyo_xarm_pick_and_place,59,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.5
+121,utokyo_xarm_pick_and_place/0001,utokyo_xarm_pick_and_place,1,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+122,svla_so101_pickplace/0048,svla_so101_pickplace,48,0.6667,,pink lego brick into the transparent box,9.07
+123,aloha_static_cups_open/0005,aloha_static_cups_open,5,0.6667,,Pick up the plastic cup and open its lid.,8.0
+124,unitreeh1_fold_clothes/0014,unitreeh1_fold_clothes,14,0.6667,,Fold the sweatshirt.,10.0
+125,svla_so101_pickplace/0042,svla_so101_pickplace,42,0.6667,,pink lego brick into the transparent box,8.77
+126,aloha_static_cups_open/0002,aloha_static_cups_open,2,0.6667,,Pick up the plastic cup and open its lid.,8.0
+127,utokyo_xarm_pick_and_place/0004,utokyo_xarm_pick_and_place,4,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.6
+128,aloha_static_cups_open/0044,aloha_static_cups_open,44,0.6667,,Pick up the plastic cup and open its lid.,8.0
+129,aloha_static_cups_open/0039,aloha_static_cups_open,39,0.6667,,Pick up the plastic cup and open its lid.,8.0
+130,unitreeh1_fold_clothes/0030,unitreeh1_fold_clothes,30,0.6667,,Fold the sweatshirt.,10.0
+131,unitreeh1_fold_clothes/0018,unitreeh1_fold_clothes,18,0.6667,,Fold the sweatshirt.,10.0
+132,utokyo_xarm_pick_and_place/0013,utokyo_xarm_pick_and_place,13,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.3
+133,unitreeh1_fold_clothes/0035,unitreeh1_fold_clothes,35,0.6667,,Fold the sweatshirt.,10.0
+134,svla_so101_pickplace/0038,svla_so101_pickplace,38,0.6667,,pink lego brick into the transparent box,8.53
+135,unitreeh1_fold_clothes/0034,unitreeh1_fold_clothes,34,0.6667,,Fold the sweatshirt.,10.0
+136,utokyo_xarm_pick_and_place/0037,utokyo_xarm_pick_and_place,37,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.6
+137,svla_so101_pickplace/0004,svla_so101_pickplace,4,0.6667,,pink lego brick into the transparent box,7.17
+138,utokyo_xarm_pick_and_place/0100,utokyo_xarm_pick_and_place,100,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+139,utokyo_xarm_pick_and_place/0045,utokyo_xarm_pick_and_place,45,0.6667,,"Pick up a white plate, and then place it on the red plate.",5.7
+140,utokyo_xarm_pick_and_place/0080,utokyo_xarm_pick_and_place,80,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.9
+141,aloha_static_cups_open/0007,aloha_static_cups_open,7,0.6667,,Pick up the plastic cup and open its lid.,8.0
+142,aloha_static_cups_open/0004,aloha_static_cups_open,4,0.6667,,Pick up the plastic cup and open its lid.,8.0
+143,aloha_static_cups_open/0025,aloha_static_cups_open,25,0.6667,,Pick up the plastic cup and open its lid.,8.0
+144,utokyo_xarm_pick_and_place/0007,utokyo_xarm_pick_and_place,7,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.3
+145,svla_so101_pickplace/0041,svla_so101_pickplace,41,0.6667,,pink lego brick into the transparent box,10.2
+146,utokyo_xarm_pick_and_place/0073,utokyo_xarm_pick_and_place,73,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+147,utokyo_xarm_pick_and_place/0078,utokyo_xarm_pick_and_place,78,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.8
+148,utokyo_xarm_pick_and_place/0091,utokyo_xarm_pick_and_place,91,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.5
+149,unitreeh1_fold_clothes/0015,unitreeh1_fold_clothes,15,0.6667,,Fold the sweatshirt.,10.0
+150,unitreeh1_fold_clothes/0029,unitreeh1_fold_clothes,29,0.6667,,Fold the sweatshirt.,10.0
+151,utokyo_xarm_pick_and_place/0055,utokyo_xarm_pick_and_place,55,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.3
+152,utokyo_xarm_pick_and_place/0023,utokyo_xarm_pick_and_place,23,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+153,unitreeh1_fold_clothes/0013,unitreeh1_fold_clothes,13,0.6667,,Fold the sweatshirt.,10.0
+154,utokyo_xarm_pick_and_place/0071,utokyo_xarm_pick_and_place,71,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.0
+155,aloha_static_cups_open/0035,aloha_static_cups_open,35,0.6667,,Pick up the plastic cup and open its lid.,8.0
+156,utokyo_xarm_pick_and_place/0040,utokyo_xarm_pick_and_place,40,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.8
+157,svla_so101_pickplace/0016,svla_so101_pickplace,16,0.6667,,pink lego brick into the transparent box,6.7
+158,svla_so101_pickplace/0010,svla_so101_pickplace,10,0.6667,,pink lego brick into the transparent box,7.2
+159,aloha_static_cups_open/0010,aloha_static_cups_open,10,0.6667,,Pick up the plastic cup and open its lid.,8.0
+160,utokyo_xarm_pick_and_place/0077,utokyo_xarm_pick_and_place,77,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.9
+161,utokyo_xarm_pick_and_place/0089,utokyo_xarm_pick_and_place,89,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0
+162,utokyo_xarm_pick_and_place/0008,utokyo_xarm_pick_and_place,8,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.7
+163,utokyo_xarm_pick_and_place/0087,utokyo_xarm_pick_and_place,87,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.4
+164,aloha_static_cups_open/0046,aloha_static_cups_open,46,0.6667,,Pick up the plastic cup and open its lid.,8.0
+165,unitreeh1_fold_clothes/0010,unitreeh1_fold_clothes,10,0.6667,,Fold the sweatshirt.,10.0
+166,unitreeh1_fold_clothes/0005,unitreeh1_fold_clothes,5,0.6667,,Fold the sweatshirt.,10.0
+167,utokyo_xarm_pick_and_place/0084,utokyo_xarm_pick_and_place,84,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.6
+168,utokyo_xarm_pick_and_place/0026,utokyo_xarm_pick_and_place,26,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.2
+169,svla_so101_pickplace/0034,svla_so101_pickplace,34,0.6667,,pink lego brick into the transparent box,6.9
+170,utokyo_xarm_pick_and_place/0038,utokyo_xarm_pick_and_place,38,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.3
+171,svla_so101_pickplace/0046,svla_so101_pickplace,46,0.6667,,pink lego brick into the transparent box,10.1
+172,unitreeh1_fold_clothes/0025,unitreeh1_fold_clothes,25,0.6667,,Fold the sweatshirt.,10.0
+173,utokyo_xarm_pick_and_place/0006,utokyo_xarm_pick_and_place,6,0.6667,,"Pick up a white plate, and then place it on the red plate.",5.9
+174,utokyo_xarm_pick_and_place/0060,utokyo_xarm_pick_and_place,60,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.2
+175,aloha_static_cups_open/0018,aloha_static_cups_open,18,0.6667,,Pick up the plastic cup and open its lid.,8.0
+176,utokyo_xarm_pick_and_place/0012,utokyo_xarm_pick_and_place,12,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.9
+177,unitreeh1_fold_clothes/0022,unitreeh1_fold_clothes,22,0.6667,,Fold the sweatshirt.,10.0
+178,svla_so101_pickplace/0023,svla_so101_pickplace,23,0.6667,,pink lego brick into the transparent box,7.03
+179,svla_so101_pickplace/0049,svla_so101_pickplace,49,0.6667,,pink lego brick into the transparent box,9.03
+180,svla_so101_pickplace/0002,svla_so101_pickplace,2,0.6667,,pink lego brick into the transparent box,7.67
+181,utokyo_xarm_pick_and_place/0053,utokyo_xarm_pick_and_place,53,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.8
+182,aloha_static_cups_open/0037,aloha_static_cups_open,37,0.6667,,Pick up the plastic cup and open its lid.,8.0
+183,utokyo_xarm_pick_and_place/0058,utokyo_xarm_pick_and_place,58,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+184,utokyo_xarm_pick_and_place/0028,utokyo_xarm_pick_and_place,28,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.9
+185,utokyo_xarm_pick_and_place/0069,utokyo_xarm_pick_and_place,69,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.2
+186,aloha_static_cups_open/0038,aloha_static_cups_open,38,0.6667,,Pick up the plastic cup and open its lid.,8.0
+187,utokyo_xarm_pick_and_place/0027,utokyo_xarm_pick_and_place,27,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+188,svla_so101_pickplace/0015,svla_so101_pickplace,15,0.6667,,pink lego brick into the transparent box,7.53
+189,utokyo_xarm_pick_and_place/0056,utokyo_xarm_pick_and_place,56,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+190,aloha_static_cups_open/0013,aloha_static_cups_open,13,0.6667,,Pick up the plastic cup and open its lid.,8.0
+191,svla_so101_pickplace/0032,svla_so101_pickplace,32,0.6667,,pink lego brick into the transparent box,9.0
+192,svla_so101_pickplace/0013,svla_so101_pickplace,13,0.6667,,pink lego brick into the transparent box,7.7
+193,utokyo_xarm_pick_and_place/0092,utokyo_xarm_pick_and_place,92,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.3
+194,utokyo_xarm_pick_and_place/0030,utokyo_xarm_pick_and_place,30,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.5
+195,aloha_static_cups_open/0036,aloha_static_cups_open,36,0.6667,,Pick up the plastic cup and open its lid.,8.0
+196,svla_so101_pickplace/0020,svla_so101_pickplace,20,0.6667,,pink lego brick into the transparent box,8.1
+197,svla_so101_pickplace/0033,svla_so101_pickplace,33,0.6667,,pink lego brick into the transparent box,7.97
+198,aloha_static_cups_open/0028,aloha_static_cups_open,28,0.6667,,Pick up the plastic cup and open its lid.,8.0
+199,aloha_static_cups_open/0021,aloha_static_cups_open,21,0.6667,,Pick up the plastic cup and open its lid.,8.0
+200,utokyo_xarm_pick_and_place/0067,utokyo_xarm_pick_and_place,67,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.2
+201,utokyo_xarm_pick_and_place/0097,utokyo_xarm_pick_and_place,97,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0
+202,utokyo_xarm_pick_and_place/0032,utokyo_xarm_pick_and_place,32,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.2
+203,svla_so101_pickplace/0006,svla_so101_pickplace,6,0.6667,,pink lego brick into the transparent box,7.47
+204,aloha_static_cups_open/0041,aloha_static_cups_open,41,0.6667,,Pick up the plastic cup and open its lid.,8.0
+205,svla_so101_pickplace/0039,svla_so101_pickplace,39,0.6667,,pink lego brick into the transparent box,7.93
+206,utokyo_xarm_pick_and_place/0015,utokyo_xarm_pick_and_place,15,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.4
+207,aloha_static_cups_open/0019,aloha_static_cups_open,19,0.6667,,Pick up the plastic cup and open its lid.,8.0
+208,utokyo_xarm_pick_and_place/0076,utokyo_xarm_pick_and_place,76,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0
+209,utokyo_xarm_pick_and_place/0098,utokyo_xarm_pick_and_place,98,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.4
+210,utokyo_xarm_pick_and_place/0033,utokyo_xarm_pick_and_place,33,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.2
+211,utokyo_xarm_pick_and_place/0051,utokyo_xarm_pick_and_place,51,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.8
+212,unitreeh1_fold_clothes/0012,unitreeh1_fold_clothes,12,0.6667,,Fold the sweatshirt.,10.0
+213,utokyo_xarm_pick_and_place/0095,utokyo_xarm_pick_and_place,95,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.5
+214,utokyo_xarm_pick_and_place/0061,utokyo_xarm_pick_and_place,61,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.9
+215,utokyo_xarm_pick_and_place/0034,utokyo_xarm_pick_and_place,34,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.6
+216,utokyo_xarm_pick_and_place/0014,utokyo_xarm_pick_and_place,14,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.0
+217,utokyo_xarm_pick_and_place/0070,utokyo_xarm_pick_and_place,70,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+218,aloha_static_cups_open/0001,aloha_static_cups_open,1,0.6667,,Pick up the plastic cup and open its lid.,8.0
+219,svla_so101_pickplace/0035,svla_so101_pickplace,35,0.6667,,pink lego brick into the transparent box,8.73
+220,utokyo_xarm_pick_and_place/0024,utokyo_xarm_pick_and_place,24,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0
+221,unitreeh1_fold_clothes/0006,unitreeh1_fold_clothes,6,0.6667,,Fold the sweatshirt.,10.0
+222,utokyo_xarm_pick_and_place/0011,utokyo_xarm_pick_and_place,11,0.6667,,"Pick up a white plate, and then place it on the red plate.",8.3
+223,svla_so101_pickplace/0021,svla_so101_pickplace,21,0.6667,,pink lego brick into the transparent box,7.47
+224,svla_so101_pickplace/0001,svla_so101_pickplace,1,0.6667,,pink lego brick into the transparent box,8.87
+225,svla_so101_pickplace/0025,svla_so101_pickplace,25,0.6667,,pink lego brick into the transparent box,7.33
+226,svla_so101_pickplace/0011,svla_so101_pickplace,11,0.6667,,pink lego brick into the transparent box,6.7
+227,svla_so101_pickplace/0027,svla_so101_pickplace,27,0.6667,,pink lego brick into the transparent box,6.77
+228,svla_so101_pickplace/0007,svla_so101_pickplace,7,0.6667,,pink lego brick into the transparent box,6.77
+229,svla_so101_pickplace/0003,svla_so101_pickplace,3,0.6667,,pink lego brick into the transparent box,6.1
+230,utokyo_xarm_pick_and_place/0018,utokyo_xarm_pick_and_place,18,0.6667,,"Pick up a white plate, and then place it on the red plate.",6.7
+231,svla_so101_pickplace/0018,svla_so101_pickplace,18,0.6667,,pink lego brick into the transparent box,7.13
+232,utokyo_xarm_pick_and_place/0068,utokyo_xarm_pick_and_place,68,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+233,utokyo_xarm_pick_and_place/0062,utokyo_xarm_pick_and_place,62,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+234,svla_so101_pickplace/0005,svla_so101_pickplace,5,0.6667,,pink lego brick into the transparent box,7.7
+235,svla_so101_pickplace/0008,svla_so101_pickplace,8,0.6667,,pink lego brick into the transparent box,7.53
+236,unitreeh1_fold_clothes/0027,unitreeh1_fold_clothes,27,0.6667,,Fold the sweatshirt.,10.0
+237,aloha_static_cups_open/0033,aloha_static_cups_open,33,0.6667,,Pick up the plastic cup and open its lid.,8.0
+238,utokyo_xarm_pick_and_place/0025,utokyo_xarm_pick_and_place,25,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.1
+239,svla_so101_pickplace/0022,svla_so101_pickplace,22,0.6667,,pink lego brick into the transparent box,7.9
+240,utokyo_xarm_pick_and_place/0042,utokyo_xarm_pick_and_place,42,0.6667,,"Pick up a white plate, and then place it on the red plate.",7.0

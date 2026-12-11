@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14
+av>=12            # PyAV, needs AV1 decoding (libdav1d), included in the PyPI wheels
+scipy>=1.11
+pillow>=10
+torch>=2.1
+open_clip_torch>=2.24
+huggingface_hub>=0.23
+# optional: pip install mcp   (for roboaudit/mcp_server.py)
+# ffmpeg with libdav1d and libx264 is needed only for scripts/build_viewer.py

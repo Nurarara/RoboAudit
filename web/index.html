@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboAudit: review queue for robot demonstrations</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a65;--line:#e3e1da;--hi:#c2410c;--med:#b45309;--ok:#15803d;--accent:#1e40af}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9b9a94;--line:#2f2e2b;--hi:#fb923c;--med:#fbbf24;--ok:#4ade80;--accent:#93c5fd}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 20px 8px;max-width:1200px;margin:auto}h1{margin:0;font-size:26px}header p{color:var(--mute);margin:6px 0 0;max-width:760px}
+main{max-width:1200px;margin:auto;padding:12px 20px 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.stat b{font-size:24px;display:block}.stat span{color:var(--mute);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:14px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.queue{max-height:640px;overflow:auto;padding:0}.row{display:grid;grid-template-columns:34px 1fr auto;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover,.row.sel{background:color-mix(in srgb,var(--accent) 10%,transparent)}.row small{color:var(--mute);display:block;font-size:12px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;align-self:start;max-width:130px;overflow:hidden;text-overflow:ellipsis}.tag.high{color:var(--hi)}.tag.medium{color:var(--med)}.tag.none{color:var(--mute)}
+video{width:100%;max-height:300px;background:#000;border-radius:8px}canvas{width:100%;height:220px;display:block;margin-top:10px}
+.finding{border-left:3px solid var(--hi);padding:6px 10px;margin:8px 0;background:color-mix(in srgb,var(--hi) 6%,transparent)}
+.finding.medium{border-color:var(--med)}.mute{color:var(--mute)}table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:5px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:5px}
+.heat{display:grid;gap:1px;width:180px}.heat div{aspect-ratio:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grade{font-size:30px;font-weight:700}
+footer{color:var(--mute);font-size:13px;max-width:1200px;margin:auto;padding:0 20px 30px}a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>RoboAudit</h1>
+<p>Ranks robot demonstration episodes so a reviewer looks at the broken ones first. No labels, no model training: it checks video against joints, timing, grippers and the task text. Run here on 240 real episodes from four public LeRobot datasets.</p>
+</header>
+<main>
+<div class="stats" id="stats"></div>
+<nav id="tabs"><button data-t="queue" class="on">Review queue</button><button data-t="datasets">Dataset report cards</button><button data-t="eval">Does it work?</button></nav>
+<section id="queue"><div class="grid"><div class="card queue" id="list"></div><div class="card" id="panel"></div></div></section>
+<section id="datasets" hidden><div class="cards" id="cardlist"></div></section>
+<section id="eval" hidden><div class="card" id="evalbox"></div></section>
+</main>
+<footer>Open source · MIT · <a href="https://github.com/Nurarara/RoboAudit">github.com/Nurarara/RoboAudit</a>. Datasets: LeRobot on Hugging Face (svla_so101_pickplace, utokyo_xarm_pick_and_place, aloha_static_cups_open, unitreeh1_fold_clothes).</footer>
+<script src="data.js"></script>
+<script>
+const D = window.ROBOAUDIT, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sev = r => r.issues.some(i => i.severity === "high") ? "high" : r.issues.length ? "medium" : "none";
+const pretty = c => c.replace(/_/g, " ");
+const flagged = D.queue.filter(r => r.issues.length).length, p15 = D.evaluation.pooled["15%"];
+$("#stats").innerHTML = [
+  [D.summary.episodes, "episodes audited"], [D.summary.frames.toLocaleString(), "frames"],
+  [flagged, "episodes flagged in the real data"],
+  [`${p15.found}/${p15.planted}`, `planted errors found reviewing 15% (random: ${p15.random_mean})`]
+].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["queue", "datasets", "eval"].forEach(id => $("#" + id).hidden = id !== b.dataset.t);
+});
+
+$("#list").innerHTML = D.queue.slice(0, 60).map(r => `<div class="row" data-k="${esc(r.key)}"><b>${r.rank}</b>
+  <div>${esc(r.key)}<small>${esc(r.task)} · ${r.seconds}s</small></div>
+  <span class="tag ${sev(r)}">${r.codes.length ? esc(pretty(r.codes[0])) : "near miss " + r.score.toFixed(2)}</span></div>`).join("");
+document.querySelectorAll(".row").forEach(el => el.onclick = () => show(el.dataset.k));
+
+function show(key) {
+  document.querySelectorAll(".row").forEach(x => x.classList.toggle("sel", x.dataset.k === key));
+  const r = D.queue.find(x => x.key === key), d = D.detail[key];
+  let h = `<h2 style="margin:0 0 4px">#${r.rank} ${esc(key)}</h2><div class="mute">${esc(r.task)} · ${r.seconds}s · score ${r.score}</div>`;
+  h += r.issues.length ? r.issues.map(i => `<div class="finding ${i.severity}"><b>${esc(pretty(i.code))}</b> · ${esc(i.detail)}
+       <div class="mute">${esc(Object.entries(i).filter(([k]) => !["code","detail","severity"].includes(k)).map(([k,v]) => `${k}: ${v}`).join(" · "))}</div></div>`).join("")
+     : `<p class="mute">No check fired. It ranks here because it came closest to a threshold.</p>`;
+  if (!d) { $("#panel").innerHTML = h + `<p class="mute">No clip or trace kept for episodes this far down the queue.</p>`; return; }
+  h += d.clip ? `<video id="vid" src="${d.clip}" controls muted playsinline preload="metadata"></video>`
+              : `<p class="finding">No video frames exist for this episode's time span.</p>`;
+  h += `<canvas id="plot"></canvas><div class="mute" style="font-size:12px">Each line is one joint, scaled to its own range. Shaded: where a finding sits. Line: video position.</div>`;
+  $("#panel").innerHTML = h;
+  const fps = D.summary.datasets[r.dataset].fps;
+  const marks = r.issues.filter(i => i.start_s != null || i.at_s != null).map(i => i.start_s != null
+    ? { a: i.start_s, b: i.start_s + (i.frames || 1) / fps } : { a: i.at_s, b: i.at_s + 2 / fps });
+  draw(d, marks, 0);
+  const v = $("#vid"); if (v) v.ontimeupdate = () => draw(d, marks, v.currentTime);
+}
+
+function draw(d, marks, now) {
+  const c = $("#plot"), ctx = c.getContext("2d"), w = c.width = c.clientWidth * devicePixelRatio, h = c.height = 220 * devicePixelRatio;
+  const T = d.seconds, x = t => t / T * w, css = getComputedStyle(document.body);
+  ctx.fillStyle = css.getPropertyValue("--hi"); ctx.globalAlpha = .18;
+  marks.forEach(m => ctx.fillRect(x(m.a), 0, Math.max(3, x(m.b) - x(m.a)), h));
+  ctx.globalAlpha = .75; ctx.lineWidth = 1.2 * devicePixelRatio;
+  d.joints.forEach((j, n) => { ctx.strokeStyle = `hsl(${n * 47 % 360} 55% 50%)`; ctx.beginPath();
+    j.forEach((y, i) => ctx[i ? "lineTo" : "moveTo"](x(d.t[i]), h - 8 - y * (h - 16))); ctx.stroke(); });
+  ctx.globalAlpha = 1; ctx.strokeStyle = css.getPropertyValue("--ink"); ctx.beginPath(); ctx.moveTo(x(now), 0); ctx.lineTo(x(now), h); ctx.stroke();
+}
+
+$("#cardlist").innerHTML = D.report.report_cards.map(c => {
+  const cov = D.report.coverage[c.dataset], g = cov.episodes_per_cell, mx = Math.max(...g.flat());
+  const heat = g.slice().reverse().flat().map(v => `<div style="background:${v ? `color-mix(in srgb,var(--accent) ${20 + 80 * v / mx}%,transparent)` : "var(--line)"}"></div>`).join("");
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${esc(c.dataset)}</b><span class="grade">${c.grade}</span></div>
+    <div class="mute">${c.flagged}/${c.episodes} episodes flagged · median ${c.median_seconds}s</div>
+    ${Object.keys(c.issues).length ? `<p>${Object.entries(c.issues).map(([k, v]) => `${v}× ${esc(pretty(k))}`).join(", ")}</p>` : `<p class="mute">No episode-level problems.</p>`}
+    ${(() => { const s = D.summary.datasets[c.dataset]; return s.sync_lag_frames ? `<p style="font-size:13px">⚠ Video and joints are offset by about ${(s.sync_lag_frames / s.fps).toFixed(2)} s across the whole dataset (${s.sync_lag_frames} frames). Align them before training.</p>` : ""; })()}
+    ${c.quirks.map(q => `<p style="font-size:13px">⚠ ${esc(q)}</p>`).join("")}
+    <p style="margin-bottom:4px"><b>Coverage</b> <span class="mute">(joint space, 2 principal components, ${Math.round(cov.explained_variance_2pc * 100)}% of variance)</span></p>
+    <div class="heat" style="grid-template-columns:repeat(${cov.grid},1fr)">${heat}</div>
+    <p class="mute" style="font-size:13px">${cov.thin_cells} of ${cov.occupied_cells} visited regions are reached by very few episodes (≤5%): record more there.</p></div>`;
+}).join("");
+
+const E = D.evaluation;
+$("#evalbox").innerHTML = `<h2 style="margin-top:0">Planted-error test on held-out episodes</h2>
+  <p>Half the episodes are held out by hash. In each of 5 seeded trials, 15% of them get one real-looking fault (7 kinds). The audit ranks everything; we count how many faults sit in the top of the queue.</p>
+  <table><tr><th>Review budget</th><th>Found</th><th>Random review</th><th></th></tr>
+  ${Object.entries(E.pooled).map(([b, v]) => `<tr><td>${b}</td><td>${v.found}/${v.planted}</td><td>${v.random_mean}</td><td style="width:40%"><div class="bar"><i style="width:${v.found / v.planted * 100}%"></i></div></td></tr>`).join("")}</table>
+  <p>Mean AUC ${E.auc_mean}. Untouched held-out episodes flagged: ${E.pooled_clean_flagged[0]}/${E.pooled_clean_flagged[1]}; all of them are episodes with real faults already in the source data.</p>
+  <h3>By fault type</h3><table><tr><th>Fault</th><th>Flagged</th><th>Planted</th></tr>
+  ${Object.entries(E.pooled_families).map(([k, v]) => `<tr><td>${esc(pretty(k))}</td><td>${v.flagged}</td><td>${v.planted}</td></tr>`).join("")}</table>
+  <p class="mute">Weak spots, stated plainly: frozen joint readings, one-sample joint spikes on slow humanoid joints, and swapped task text when the scenes look alike.</p>`;
+
+show(D.queue[0].key);
+</script>
+</body>
+</html>

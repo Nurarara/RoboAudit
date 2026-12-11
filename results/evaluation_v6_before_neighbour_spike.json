@@ -1,0 +1,479 @@
+{
+ "trials": [
+  {
+   "seed": 9001,
+   "holdout": 115,
+   "planted": 17,
+   "budgets": {
+    "5%": {
+     "reviewed": 5,
+     "found": 5,
+     "random_mean": 0.74,
+     "random_95": [
+      0,
+      2
+     ]
+    },
+    "10%": {
+     "reviewed": 11,
+     "found": 10,
+     "random_mean": 1.63,
+     "random_95": [
+      0,
+      4
+     ]
+    },
+    "15%": {
+     "reviewed": 17,
+     "found": 14,
+     "random_mean": 2.51,
+     "random_95": [
+      0,
+      5
+     ]
+    },
+    "25%": {
+     "reviewed": 28,
+     "found": 14,
+     "random_mean": 4.14,
+     "random_95": [
+      1,
+      7
+     ]
+    }
+   },
+   "families": {
+    "camera_joint_desync": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_video": {
+     "planted": 3,
+     "in_top_15%": 2,
+     "flagged": 2
+    },
+    "frozen_state": {
+     "planted": 3,
+     "in_top_15%": 2,
+     "flagged": 2
+    },
+    "dropped_frames": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "joint_spike": {
+     "planted": 2,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "instruction_swap": {
+     "planted": 2,
+     "in_top_15%": 2,
+     "flagged": 2
+    },
+    "gripper_stuck": {
+     "planted": 1,
+     "in_top_15%": 1,
+     "flagged": 1
+    }
+   },
+   "clean_flagged": 2,
+   "clean": 98,
+   "auc": 0.902
+  },
+  {
+   "seed": 9007,
+   "holdout": 115,
+   "planted": 17,
+   "budgets": {
+    "5%": {
+     "reviewed": 5,
+     "found": 5,
+     "random_mean": 0.74,
+     "random_95": [
+      0,
+      2
+     ]
+    },
+    "10%": {
+     "reviewed": 11,
+     "found": 9,
+     "random_mean": 1.63,
+     "random_95": [
+      0,
+      4
+     ]
+    },
+    "15%": {
+     "reviewed": 17,
+     "found": 12,
+     "random_mean": 2.51,
+     "random_95": [
+      0,
+      5
+     ]
+    },
+    "25%": {
+     "reviewed": 28,
+     "found": 12,
+     "random_mean": 4.14,
+     "random_95": [
+      1,
+      7
+     ]
+    }
+   },
+   "families": {
+    "camera_joint_desync": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_video": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_state": {
+     "planted": 3,
+     "in_top_15%": 0,
+     "flagged": 0
+    },
+    "dropped_frames": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "joint_spike": {
+     "planted": 3,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "instruction_swap": {
+     "planted": 2,
+     "in_top_15%": 2,
+     "flagged": 1
+    }
+   },
+   "clean_flagged": 2,
+   "clean": 98,
+   "auc": 0.835
+  },
+  {
+   "seed": 9011,
+   "holdout": 115,
+   "planted": 17,
+   "budgets": {
+    "5%": {
+     "reviewed": 5,
+     "found": 5,
+     "random_mean": 0.74,
+     "random_95": [
+      0,
+      2
+     ]
+    },
+    "10%": {
+     "reviewed": 11,
+     "found": 11,
+     "random_mean": 1.63,
+     "random_95": [
+      0,
+      4
+     ]
+    },
+    "15%": {
+     "reviewed": 17,
+     "found": 14,
+     "random_mean": 2.51,
+     "random_95": [
+      0,
+      5
+     ]
+    },
+    "25%": {
+     "reviewed": 28,
+     "found": 14,
+     "random_mean": 4.14,
+     "random_95": [
+      1,
+      7
+     ]
+    }
+   },
+   "families": {
+    "camera_joint_desync": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_video": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_state": {
+     "planted": 3,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "dropped_frames": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "gripper_stuck": {
+     "planted": 1,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "joint_spike": {
+     "planted": 2,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "instruction_swap": {
+     "planted": 2,
+     "in_top_15%": 2,
+     "flagged": 2
+    }
+   },
+   "clean_flagged": 2,
+   "clean": 98,
+   "auc": 0.902
+  },
+  {
+   "seed": 9013,
+   "holdout": 115,
+   "planted": 17,
+   "budgets": {
+    "5%": {
+     "reviewed": 5,
+     "found": 5,
+     "random_mean": 0.74,
+     "random_95": [
+      0,
+      2
+     ]
+    },
+    "10%": {
+     "reviewed": 11,
+     "found": 9,
+     "random_mean": 1.63,
+     "random_95": [
+      0,
+      4
+     ]
+    },
+    "15%": {
+     "reviewed": 17,
+     "found": 11,
+     "random_mean": 2.51,
+     "random_95": [
+      0,
+      5
+     ]
+    },
+    "25%": {
+     "reviewed": 28,
+     "found": 12,
+     "random_mean": 4.14,
+     "random_95": [
+      1,
+      7
+     ]
+    }
+   },
+   "families": {
+    "camera_joint_desync": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_video": {
+     "planted": 3,
+     "in_top_15%": 2,
+     "flagged": 2
+    },
+    "frozen_state": {
+     "planted": 3,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "dropped_frames": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "joint_spike": {
+     "planted": 2,
+     "in_top_15%": 0,
+     "flagged": 0
+    },
+    "instruction_swap": {
+     "planted": 2,
+     "in_top_15%": 1,
+     "flagged": 0
+    },
+    "gripper_stuck": {
+     "planted": 1,
+     "in_top_15%": 1,
+     "flagged": 1
+    }
+   },
+   "clean_flagged": 2,
+   "clean": 98,
+   "auc": 0.832
+  },
+  {
+   "seed": 9029,
+   "holdout": 115,
+   "planted": 17,
+   "budgets": {
+    "5%": {
+     "reviewed": 5,
+     "found": 5,
+     "random_mean": 0.74,
+     "random_95": [
+      0,
+      2
+     ]
+    },
+    "10%": {
+     "reviewed": 11,
+     "found": 10,
+     "random_mean": 1.63,
+     "random_95": [
+      0,
+      4
+     ]
+    },
+    "15%": {
+     "reviewed": 17,
+     "found": 11,
+     "random_mean": 2.51,
+     "random_95": [
+      0,
+      5
+     ]
+    },
+    "25%": {
+     "reviewed": 28,
+     "found": 13,
+     "random_mean": 4.14,
+     "random_95": [
+      1,
+      7
+     ]
+    }
+   },
+   "families": {
+    "camera_joint_desync": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "frozen_video": {
+     "planted": 3,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "frozen_state": {
+     "planted": 3,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "dropped_frames": {
+     "planted": 3,
+     "in_top_15%": 3,
+     "flagged": 3
+    },
+    "gripper_stuck": {
+     "planted": 1,
+     "in_top_15%": 1,
+     "flagged": 1
+    },
+    "joint_spike": {
+     "planted": 2,
+     "in_top_15%": 0,
+     "flagged": 0
+    },
+    "instruction_swap": {
+     "planted": 2,
+     "in_top_15%": 2,
+     "flagged": 2
+    }
+   },
+   "clean_flagged": 2,
+   "clean": 98,
+   "auc": 0.807
+  }
+ ],
+ "protocol": "Planted-error evaluation on held-out episodes of the real datasets.\n\nProtocol (fixed before running):\n* Episodes are split by a SHA-256 hash of their key: half calibration, half held out.\n  Thresholds are fixed in roboaudit/checks.py and were not tuned on planted errors.\n* In each of 5 seeded trials, 15% of held-out episodes get exactly one corruption,\n  cycling through seven families. The corrupted copy replaces the original.\n* The full audit runs on all episodes (baselines therefore include the corrupted copies,\n  as they would in practice). Only held-out episodes are ranked and counted.\n* Recovery is measured at review budgets of 5%, 10%, 15% and 25% of the held-out set,\n  against uniform random review (hypergeometric expectation and 95% interval).",
+ "pooled": {
+  "5%": {
+   "found": 25,
+   "planted": 85,
+   "random_mean": 3.7
+  },
+  "10%": {
+   "found": 49,
+   "planted": 85,
+   "random_mean": 8.1
+  },
+  "15%": {
+   "found": 62,
+   "planted": 85,
+   "random_mean": 12.5
+  },
+  "25%": {
+   "found": 65,
+   "planted": 85,
+   "random_mean": 20.7
+  }
+ },
+ "pooled_families": {
+  "camera_joint_desync": {
+   "planted": 15,
+   "in_top_15%": 15,
+   "flagged": 15
+  },
+  "frozen_video": {
+   "planted": 15,
+   "in_top_15%": 11,
+   "flagged": 11
+  },
+  "frozen_state": {
+   "planted": 15,
+   "in_top_15%": 5,
+   "flagged": 5
+  },
+  "dropped_frames": {
+   "planted": 15,
+   "in_top_15%": 15,
+   "flagged": 15
+  },
+  "joint_spike": {
+   "planted": 11,
+   "in_top_15%": 3,
+   "flagged": 3
+  },
+  "instruction_swap": {
+   "planted": 10,
+   "in_top_15%": 9,
+   "flagged": 7
+  },
+  "gripper_stuck": {
+   "planted": 4,
+   "in_top_15%": 4,
+   "flagged": 4
+  }
+ },
+ "pooled_clean_flagged": [
+  10,
+  490
+ ],
+ "auc_mean": 0.856
+}
